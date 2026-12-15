@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeQuest — Kids Visual Coding Studio</title>
+    <meta
+      name="description"
+      content="Offline-capable interactive visual block coding learning platform for Grades 3 to 8 with 12 progressive tasks in English and Tamil."
+    />
+    <meta property="og:title" content="CodeQuest — Kids Visual Coding Studio" />
+    <meta
+      property="og:description"
+      content="Offline-capable interactive visual block coding learning platform for Grades 3 to 8 with 12 progressive tasks in English and Tamil."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- =========================================================
+           GLOBAL TOP NAVIGATION BAR (Visible on Map, Workspace, Closing)
+           ========================================================= -->
+      <header id="app-header" class="top-bar hidden" role="banner">
+        <div class="top-bar-left">
+          <button
+            id="btn-brand-home"
+            type="button"
+            class="brand-wordmark"
+            aria-label="CodeQuest Level Map"
+          >
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="3" width="20" height="7" rx="3" fill="#2563EB" />
+                <path d="M7 10h4v2a2 2 0 0 1-4 0v-2Z" fill="#2563EB" />
+                <rect x="2" y="13" width="20" height="8" rx="3" fill="#059669" />
+                <path d="M13 13h4v2a2 2 0 0 1-4 0v-2Z" fill="#F6F8FC" />
+              </svg>
+            </span>
+            <span>CodeQuest</span>
+          </button>
+        </div>
+
+        <nav class="top-bar-nav" aria-label="Primary navigation">
+          <button type="button" id="nav-map" class="nav-link active">Level Map</button>
+          <button type="button" id="nav-track1" class="nav-link">Junior Explorer</button>
+          <button type="button" id="nav-track2" class="nav-link">Code Master</button>
+          <button type="button" id="nav-bonus" class="nav-link nav-link-bonus">Bonus Arena</button>
+          <button type="button" id="nav-certificate" class="nav-link">Certificate</button>
+        </nav>
+
+        <div class="top-bar-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+          </div>
+
+          <div id="header-student-summary" class="student-summary">
+            <span id="header-avatar" class="student-avatar-sm" aria-hidden="true"></span>
+            <div class="student-summary-text">
+              <span id="header-student-name" class="student-name-text">Student</span>
+              <span id="header-student-meta" class="student-meta-text tabular-nums">0 / 36 ★</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-switch-student" class="btn btn-secondary btn-sm">
+            Switch Student
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           PHASE 1: ONBOARDING, LOGIN & SESSION RESUME
+           ========================================================= -->
+      <main id="view-onboarding" class="view-section">
+        <div class="onboarding-topbar">
+          <div class="brand-wordmark static-brand">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="3" width="20" height="7" rx="3" fill="#2563EB" />
+                <path d="M7 10h4v2a2 2 0 0 1-4 0v-2Z" fill="#2563EB" />
+                <rect x="2" y="13" width="20" height="8" rx="3" fill="#059669" />
+                <path d="M13 13h4v2a2 2 0 0 1-4 0v-2Z" fill="#F6F8FC" />
+              </svg>
+            </span>
+            <span>CodeQuest</span>
+          </div>
+
+          <div class="onboarding-topbar-right">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-btn active" data-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+            <button type="button" id="btn-export-backup-home" class="btn btn-ghost btn-sm">
+              Save Backup (.json)
+            </button>
+            <button type="button" id="btn-import-backup-home" class="btn btn-ghost btn-sm">
+              Load Backup
+            </button>
+            <input
+              type="file"
+              id="input-import-backup"
+              accept=".json,application/json"
+              class="sr-only"
+              aria-label="Import backup JSON file"
+            />
+          </div>
+        </div>
+
+        <div class="onboarding-container">
+          <!-- Left Column: Hero Welcome & Returning Students -->
+          <section class="onboarding-left" aria-labelledby="welcome-heading">
+            <div class="hero-copy">
+              <p class="eyebrow-meta" id="onboarding-eyebrow">
+                Grades 3–8 · 12 Interactive Missions · Works Offline
+              </p>
+              <h1 id="welcome-heading" class="hero-title">
+                Learn to think like a programmer, one block at a time.
+              </h1>
+              <p id="welcome-subtitle" class="hero-subtitle">
+                Snap visual coding blocks, guide explorers through puzzles, write real variables and loops, and earn your Junior Programmer Certificate.
+              </p>
+            </div>
+
+            <div class="track-overview-strip track-overview-3col">
+              <div class="track-overview-item">
+                <span class="track-index">01.</span>
+                <div>
+                  <strong id="overview-track1-title">Junior Explorer</strong>
+                  <p id="overview-track1-desc">Grades 3–5 · Tasks 1–6 · Sequences, Repeat Loops &amp; If Conditions</p>
+                </div>
+              </div>
+              <div class="track-overview-item">
+                <span class="track-index">02.</span>
+                <div>
+                  <strong id="overview-track2-title">Code Master</strong>
+                  <p id="overview-track2-desc">Grades 6–8 · Tasks 7–12 · Variables, If-Else, For Loops &amp; Capstone</p>
+                </div>
+              </div>
+              <div class="track-overview-item">
+                <span class="track-index track-index-bonus">03.</span>
+                <div>
+                  <strong id="overview-track3-title">Advance &amp; Bonus Arena</strong>
+                  <p id="overview-track3-desc">Bonus Tasks 13–16 · Bug Hunter Debugging, Combos &amp; Live Pseudo-Code</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Returning Student Login Panel -->
+            <div class="returning-section">
+              <div class="section-header-row">
+                <h2 id="returning-heading" class="section-title">Continue Learning</h2>
+                <span id="saved-count-label" class="muted-meta tabular-nums">0 saved profiles</span>
+              </div>
+
+              <form id="form-quick-login" class="quick-login-form" autocomplete="off">
+                <label for="input-quick-name" class="sr-only">Enter student name to resume</label>
+                <input
+                  type="text"
+                  id="input-quick-name"
+                  class="text-input"
+                  placeholder="Type your name to resume saved progress..."
+                />
+                <button type="submit" id="btn-quick-resume" class="btn btn-secondary">
+                  Resume
+                </button>
+              </form>
+
+              <div id="saved-profiles-grid" class="profiles-grid" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <!-- Right Column: New Student Registration -->
+          <section class="onboarding-right card-surface" aria-labelledby="register-heading">
+            <h2 id="register-heading" class="panel-heading">Start a New Adventure</h2>
+            <p id="register-subtext" class="panel-subtext">
+              Create your student profile to automatically save every completed level and earned star on this device.
+            </p>
+
+            <form id="form-register" class="register-form" novalidate>
+              <div class="form-field">
+                <label for="reg-name" id="label-reg-name" class="field-label">Student Name</label>
+                <input
+                  type="text"
+                  id="reg-name"
+                  class="text-input"
+                  maxlength="28"
+                  required
+                  placeholder="e.g., Aarav, Ananya, Karthik"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="reg-grade" id="label-reg-grade" class="field-label">Grade</label>
+                <select id="reg-grade" class="select-input">
+                  <option value="3">Grade 3 — Track 1: Junior Explorer</option>
+                  <option value="4">Grade 4 — Track 1: Junior Explorer</option>
+                  <option value="5" selected>Grade 5 — Track 1: Junior Explorer</option>
+                  <option value="6">Grade 6 — Track 2: Code Master</option>
+                  <option value="7">Grade 7 — Track 2: Code Master</option>
+                  <option value="8">Grade 8 — Track 2: Code Master</option>
+                </select>
+                <p id="grade-track-note" class="field-hint">
+                  Starts in Track 1 (Levels 1–6). You can unlock and play all 12 levels.
+                </p>
+              </div>
+
+              <div class="form-field">
+                <span id="label-reg-avatar" class="field-label">Choose Your Avatar</span>
+                <div id="avatar-picker" class="avatar-picker" role="radiogroup" aria-label="Choose avatar"></div>
+              </div>
+
+              <div id="reg-error" class="form-error hidden" role="alert"></div>
+
+              <button type="submit" id="btn-start-adventure" class="btn btn-primary btn-lg btn-full">
+                Create Profile &amp; Begin
+              </button>
+            </form>
+          </section>
+        </div>
+      </main>
+
+      <!-- =========================================================
+           PHASE 2: GAMIFIED LEVEL MAP (SAGA ADVENTURE PATH)
+           ========================================================= -->
+      <main id="view-map" class="view-section hidden">
+        <div class="map-container">
+          <div class="map-hero-bar">
+            <div class="map-hero-info">
+              <h1 id="map-greeting" class="map-title">Welcome back, Explorer!</h1>
+              <p id="map-progress-meta" class="muted-meta tabular-nums">
+                Grade 5 · 0 of 12 Tasks Completed · 0 / 36 Stars
+              </p>
+            </div>
+
+            <div class="map-controls-bar">
+              <div class="segmented-control" role="tablist" aria-label="Filter course track">
+                <button type="button" class="seg-btn active" data-track-filter="all" role="tab">
+                  All 16
+                </button>
+                <button type="button" class="seg-btn" data-track-filter="track1" role="tab">
+                  Track 1 (1–6)
+                </button>
+                <button type="button" class="seg-btn" data-track-filter="track2" role="tab">
+                  Track 2 (7–12)
+                </button>
+                <button type="button" class="seg-btn seg-btn-bonus" data-track-filter="bonus" role="tab">
+                  Bonus (13–16)
+                </button>
+              </div>
+
+              <button type="button" id="btn-export-backup-map" class="btn btn-secondary btn-sm">
+                Save Backup
+              </button>
+              <button type="button" id="btn-import-backup-map" class="btn btn-ghost btn-sm">
+                Load Backup
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Track Bar -->
+          <div class="course-progress-strip">
+            <div class="progress-bar-track" aria-label="Overall course completion">
+              <div id="map-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-strip-footer">
+              <span id="map-next-label" class="progress-next-text">Next Mission: Task 1</span>
+              <div class="progress-strip-actions">
+                <button type="button" id="btn-play-next-level" class="btn btn-primary btn-sm">
+                  Play Next Task
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Locked Tooltip Banner (inline non-blocking feedback) -->
+          <div id="map-lock-notice" class="map-lock-notice hidden" role="status" aria-live="polite"></div>
+
+          <!-- Winding Saga Zones -->
+          <div id="saga-zones-wrapper" class="saga-zones-wrapper">
+            <!-- Zone 1: Junior Explorer -->
+            <section id="zone-track1" class="saga-zone zone-junior" aria-labelledby="zone1-title">
+              <div class="zone-header">
+                <div>
+                  <p class="zone-kicker" id="zone1-kicker">Track 1 · Grades 3–5 · Mouse Block Snapping</p>
+                  <h2 id="zone1-title" class="zone-title">Zone 1: Junior Explorer</h2>
+                </div>
+                <span id="zone1-stats" class="zone-stats tabular-nums">0 / 6 Completed</span>
+              </div>
+              <div id="saga-board-track1" class="saga-board"></div>
+            </section>
+
+            <!-- Zone 2: Code Master -->
+            <section id="zone-track2" class="saga-zone zone-master" aria-labelledby="zone2-title">
+              <div class="zone-header">
+                <div>
+                  <p class="zone-kicker" id="zone2-kicker">Track 2 · Grades 6–8 · Variables, Loops &amp; Logic</p>
+                  <h2 id="zone2-title" class="zone-title">Zone 2: Code Master</h2>
+                </div>
+                <span id="zone2-stats" class="zone-stats tabular-nums">0 / 6 Completed</span>
+              </div>
+              <div id="saga-board-track2" class="saga-board"></div>
+            </section>
+
+            <!-- Zone 3: Advance & Bonus Arena (v1.1) -->
+            <section id="zone-bonus" class="saga-zone zone-bonus" aria-labelledby="zone3-title">
+              <div class="zone-header">
+                <div>
+                  <p class="zone-kicker zone-kicker-bonus" id="zone3-kicker">
+                    Track 3 · Bonus &amp; Boss Challenges · Debugging &amp; Logic Combos
+                  </p>
+                  <h2 id="zone3-title" class="zone-title">Zone 3: Advance &amp; Bonus Arena</h2>
+                </div>
+                <div class="zone-header-right">
+                  <span id="zone3-stats" class="zone-stats zone-stats-bonus tabular-nums">0 / 4 Completed · 0 / 12 ★</span>
+                  <button type="button" id="btn-unlock-bonus-early" class="btn btn-bonus btn-sm hidden">
+                    Unlock Bonus Arena
+                  </button>
+                </div>
+              </div>
+              <div id="saga-board-bonus" class="saga-board saga-board-bonus"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- =========================================================
+           PHASE 3: INTERACTIVE CODING WORKSPACE (3-PANEL SPLIT)
+           ========================================================= -->
+      <main id="view-workspace" class="view-section hidden">
+        <div class="workspace-subbar">
+          <div class="workspace-subbar-left">
+            <button type="button" id="btn-back-to-map" class="btn btn-ghost btn-sm">
+              ← Back to Map
+            </button>
+            <span class="divider-sep" aria-hidden="true">/</span>
+            <span id="ws-level-crumb" class="ws-crumb">Task 1 · First Greeting</span>
+          </div>
+          <div class="workspace-subbar-right">
+            <span id="ws-block-par" class="ws-par-text tabular-nums">Blocks: 0 · Target: 2</span>
+            <button type="button" id="btn-prev-level" class="btn btn-ghost btn-sm">Prev</button>
+            <button type="button" id="btn-next-level-nav" class="btn btn-ghost btn-sm">Next</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- LEFT PANEL: Mission Brief & Guided Clues -->
+          <aside class="ws-panel ws-panel-brief" aria-labelledby="ws-task-title">
+            <div class="panel-scroll">
+              <p id="ws-track-meta" class="muted-meta">Track 1 · Junior Explorer · Guided Tutorial</p>
+              <h1 id="ws-task-title" class="ws-task-title">Task 1: First Greeting</h1>
+
+              <div class="brief-section">
+                <h2 id="brief-story-heading" class="brief-label">Mission Story</h2>
+                <p id="ws-story-text" class="brief-body"></p>
+              </div>
+
+              <div class="brief-section">
+                <h2 id="brief-goal-heading" class="brief-label">Your Goal</h2>
+                <p id="ws-goal-text" class="brief-body strong-body"></p>
+              </div>
+
+              <!-- Capstone / Checklist (shown for multi-objective tasks like Task 12) -->
+              <div id="ws-checklist-box" class="brief-section hidden">
+                <h2 id="brief-checklist-heading" class="brief-label">Mission Checklist</h2>
+                <ul id="ws-checklist-list" class="mission-checklist"></ul>
+              </div>
+
+              <!-- Guided Hint Accordion -->
+              <div id="ws-hint-section" class="brief-section hint-section">
+                <button type="button" id="btn-toggle-hint" class="btn btn-secondary btn-sm btn-full">
+                  Show Step-by-Step Hint
+                </button>
+                <div id="ws-hint-content" class="hint-content hidden">
+                  <ol id="ws-hint-steps" class="hint-steps"></ol>
+                </div>
+              </div>
+
+              <!-- Learning Outcome -->
+              <div class="brief-section outcome-section">
+                <h2 id="brief-outcome-heading" class="brief-label">What You Will Learn</h2>
+                <p id="ws-outcome-text" class="brief-body muted-body"></p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- CENTER PANEL: Block Toolbox & Assembly Canvas -->
+          <section class="ws-panel ws-panel-editor" aria-label="Visual Block Editor">
+            <div class="editor-split">
+              <!-- Toolbox Sidebar -->
+              <div class="toolbox-pane">
+                <div class="pane-header">
+                  <h2 id="toolbox-heading" class="pane-title">Blocks</h2>
+                  <span id="toolbox-tip" class="pane-hint">Drag or click</span>
+                </div>
+                <div id="toolbox-list" class="toolbox-list" aria-label="Available coding blocks"></div>
+              </div>
+
+              <!-- Assembly Workspace Canvas + Live Pseudo-Code Drawer -->
+              <div class="canvas-pane">
+                <div class="pane-header">
+                  <h2 id="canvas-heading" class="pane-title">Your Program</h2>
+                  <div class="canvas-header-actions">
+                    <button type="button" id="btn-reset-buggy" class="btn btn-secondary btn-xs hidden">
+                      Reset Buggy Code
+                    </button>
+                    <button type="button" id="btn-reset-code" class="btn btn-ghost btn-xs">
+                      Reset Code
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  id="workspace-dropzone"
+                  class="workspace-dropzone"
+                  data-parent-id="root"
+                  data-branch="body"
+                  aria-label="Program assembly area"
+                >
+                  <div id="workspace-blocks" class="workspace-blocks"></div>
+                  <div id="ghost-guide-container" class="ghost-guide-container hidden"></div>
+                </div>
+
+                <!-- Real-Time Live Pseudo-Code Drawer (v1.1) -->
+                <section id="pseudocode-drawer" class="pseudocode-drawer" aria-labelledby="pseudocode-title">
+                  <div class="pseudocode-header">
+                    <div class="pseudocode-header-left">
+                      <span class="pseudocode-icon" aria-hidden="true">{ }</span>
+                      <h3 id="pseudocode-title" class="pseudocode-title">Live Pseudo-Code</h3>
+                      <span id="pseudocode-line-count" class="pseudocode-meta tabular-nums">0 lines</span>
+                    </div>
+                    <div class="pseudocode-header-actions">
+                      <button type="button" id="btn-copy-pseudocode" class="pc-action-btn">
+                        Copy Code
+                      </button>
+                      <button
+                        type="button"
+                        id="btn-toggle-pseudocode"
+                        class="pc-action-btn"
+                        aria-expanded="true"
+                      >
+                        Hide Code
+                      </button>
+                    </div>
+                  </div>
+                  <div id="pseudocode-body" class="pseudocode-body" role="region" aria-live="polite">
+                    <div id="pseudocode-lines" class="pseudocode-lines"></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- RIGHT PANEL: Live Execution Stage & Simulator -->
+          <section class="ws-panel ws-panel-stage" aria-label="Live Execution Stage">
+            <div class="pane-header stage-header">
+              <h2 id="stage-heading" class="pane-title">Live Stage</h2>
+              <div class="stage-header-actions">
+                <button type="button" id="btn-reset-stage" class="btn btn-secondary btn-sm">
+                  ↺ Reset Stage
+                </button>
+                <button type="button" id="btn-run-code" class="btn btn-run btn-sm">
+                  ▶ Run Code
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-viewport">
+              <!-- Grid Canvas Mode -->
+              <div id="stage-grid-wrap" class="stage-grid-wrap hidden">
+                <div id="stage-grid-hud" class="stage-hud hidden"></div>
+                <div id="stage-grid" class="stage-grid" role="img" aria-label="Interactive puzzle grid"></div>
+              </div>
+
+              <!-- Message Box / Digital Device Simulator Mode -->
+              <div id="stage-message-wrap" class="stage-message-wrap hidden">
+                <div id="stage-scene-art" class="stage-scene-art"></div>
+                <div class="message-console">
+                  <div class="message-console-header">
+                    <span id="console-label" class="console-title">Message Box Output</span>
+                    <span id="console-count" class="console-meta tabular-nums">0 messages</span>
+                  </div>
+                  <div id="message-output-list" class="message-output-list" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <!-- Live Variables Watch (Tasks 7–12) -->
+              <div id="stage-variables-wrap" class="stage-variables-wrap hidden">
+                <span id="vars-heading" class="vars-label">Memory Variables</span>
+                <div id="stage-variables-list" class="vars-list tabular-nums"></div>
+              </div>
+
+              <!-- Dual-Mode Popup Message Banner (used when Task 12 shows Message Box over Grid) -->
+              <div id="stage-popup-message" class="stage-popup-message hidden" aria-live="polite">
+                <span class="popup-msg-label" id="popup-msg-label">Message Box</span>
+                <p id="popup-msg-text" class="popup-msg-text"></p>
+              </div>
+            </div>
+
+            <!-- Feedback Bar (Never hue-only: always icon + text) -->
+            <div id="stage-feedback" class="stage-feedback hidden" role="status" aria-live="polite">
+              <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+              <div class="feedback-text-wrap">
+                <strong id="feedback-title" class="feedback-title"></strong>
+                <p id="feedback-body" class="feedback-body"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- =========================================================
+           PHASE 4: COURSE CLOSING SUMMARY & PRINTABLE CERTIFICATE
+           ========================================================= -->
+      <main id="view-closing" class="view-section hidden">
+        <div class="closing-container">
+          <div class="closing-actions-bar no-print">
+            <button type="button" id="btn-closing-back-map" class="btn btn-secondary">
+              ← Back to Level Map
+            </button>
+            <div class="closing-actions-right">
+              <label class="practice-toggle-label">
+                <input type="checkbox" id="toggle-practice-mode" />
+                <span id="practice-mode-text">Practice Mode (Unlock All 12 Tasks)</span>
+              </label>
+              <button type="button" id="btn-download-cert-svg" class="btn btn-secondary">
+                Download Certificate (.svg)
+              </button>
+              <button type="button" id="btn-print-cert" class="btn btn-primary">
+                Print / Save Certificate
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Summary Strip -->
+          <div class="closing-summary-grid closing-summary-5col no-print">
+            <div class="summary-stat">
+              <span class="summary-stat-label" id="sum-label-completed">Tasks Completed</span>
+              <strong id="sum-val-completed" class="summary-stat-value tabular-nums">0 / 16</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat-label" id="sum-label-stars">Total Stars Earned</span>
+              <strong id="sum-val-stars" class="summary-stat-value tabular-nums">0 / 48</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat-label" id="sum-label-track1">Track 1 · Junior Explorer</span>
+              <strong id="sum-val-track1" class="summary-stat-value tabular-nums">0 / 6</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat-label" id="sum-label-track2">Track 2 · Code Master</span>
+              <strong id="sum-val-track2" class="summary-stat-value tabular-nums">0 / 6</strong>
+            </div>
+            <div class="summary-stat summary-stat-bonus">
+              <span class="summary-stat-label" id="sum-label-bonus">Track 3 · Bonus Arena</span>
+              <strong id="sum-val-bonus" class="summary-stat-value tabular-nums">0 / 4</strong>
+            </div>
+          </div>
+
+          <!-- Printable Certificate Frame -->
+          <section id="certificate-card" class="certificate-frame" aria-labelledby="cert-main-title">
+            <div class="certificate-inner">
+              <div class="cert-header">
+                <span class="cert-brand">CodeQuest Academy</span>
+                <p id="cert-subtitle" class="cert-subtitle">Certificate of Achievement</p>
+                <h1 id="cert-main-title" class="cert-title">Junior Programmer Certificate</h1>
+              </div>
+
+              <div class="cert-body">
+                <p id="cert-presented-to" class="cert-presented">This certificate is proudly presented to</p>
+                <div id="cert-student-name" class="cert-recipient">Explorer</div>
+                <p id="cert-achievement-text" class="cert-description">
+                  For successfully completing the interactive visual coding curriculum covering sequencing, loops, conditionals, variables, and algorithmic problem solving.
+                </p>
+
+                <div id="cert-bonus-badge" class="cert-bonus-badge hidden">
+                  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.2"/>
+                  </svg>
+                  <span id="cert-bonus-badge-text">Bonus Champion Badge · 0 / 12 Bonus Stars</span>
+                </div>
+
+                <div class="cert-details-row">
+                  <div class="cert-detail">
+                    <span id="cert-label-grade" class="cert-detail-label">Grade</span>
+                    <strong id="cert-val-grade" class="cert-detail-val">Grade 5</strong>
+                  </div>
+                  <div class="cert-detail">
+                    <span id="cert-label-stars" class="cert-detail-label">Stars Earned</span>
+                    <strong id="cert-val-stars" class="cert-detail-val tabular-nums">36 / 36 ★</strong>
+                  </div>
+                  <div class="cert-detail">
+                    <span id="cert-label-date" class="cert-detail-label">Date</span>
+                    <strong id="cert-val-date" class="cert-detail-val">2026-12-15</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cert-footer">
+                <div class="cert-signature">
+                  <div class="sig-line">CodeQuest Curriculum Board</div>
+                  <span id="cert-sig-role" class="sig-sub">Visual Programming Track (Grades 3–8)</span>
+                </div>
+                <div class="cert-seal" aria-hidden="true">
+                  <svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="36" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="3" />
+                    <circle cx="40" cy="36" r="18" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2" />
+                    <path d="M40 23l3.6 7.3 8.1 1.2-5.8 5.7 1.4 8-7.3-3.8-7.3 3.8 1.4-8-5.8-5.7 8.1-1.2L40 23Z" fill="#D97706" />
+                    <path d="M29 56l-4 18 11-5 4 5V58M51 56l4 18-11-5-4 5V58" fill="#2563EB" opacity="0.9" />
+                  </svg>
+                </div>
+                <div class="cert-status-note">
+                  <span id="cert-status-label" class="sig-sub">Verified Local Progress</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Replay / Switch Track Strip -->
+          <div class="closing-footer-actions no-print">
+            <button type="button" id="btn-replay-track1" class="btn btn-secondary">
+              Replay Track 1 (Tasks 1–6)
+            </button>
+            <button type="button" id="btn-replay-track2" class="btn btn-secondary">
+              Replay Track 2 (Tasks 7–12)
+            </button>
+            <button type="button" id="btn-replay-bonus" class="btn btn-bonus">
+              Play Bonus Arena (Tasks 13–16)
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         VICTORY MODAL + CONFETTI OVERLAY
+         ========================================================= -->
+    <div id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+      <div class="modal-card">
+        <div id="victory-stars" class="victory-stars" aria-label="Stars earned"></div>
+        <h2 id="victory-title" class="victory-title">Mission Complete!</h2>
+        <p id="victory-message" class="victory-message"></p>
+        <p id="victory-outcome" class="victory-outcome"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-victory-replay" class="btn btn-secondary">
+            Replay Task
+          </button>
+          <button type="button" id="btn-victory-map" class="btn btn-ghost">
+            Level Map
+          </button>
+          <button type="button" id="btn-victory-next" class="btn btn-primary">
+            Next Task →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

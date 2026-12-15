@@ -1,0 +1,6 @@
+{
+  "name": "CodeQuest — Kids Visual Coding Studio",
+  "description": "Offline-capable interactive visual block coding learning platform for Grades 3 to 8 with 12 progressive tasks in English and Tamil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
